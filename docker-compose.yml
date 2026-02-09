@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  wiremock:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: wiremock-server
+    ports:
+      - "2000:2000"
+    volumes:
+      - ./mappings:/home/wiremock/mappings
+      - ./files:/home/wiremock/__files
+    environment:
+      - WIREMOCK_OPTIONS=--global-response-templating --verbose
+    restart: unless-stopped
+    networks:
+      - wiremock-network
+
+networks:
+  wiremock-network:
+    driver: bridge

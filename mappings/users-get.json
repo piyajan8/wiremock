@@ -1,0 +1,19 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/api/users/([0-9]+)"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "id": "{{request.pathSegments.[2]}}",
+      "name": "John Doe",
+      "email": "john.doe@example.com",
+      "createdAt": "{{now}}"
+    },
+    "transformers": ["response-template"]
+  }
+}
